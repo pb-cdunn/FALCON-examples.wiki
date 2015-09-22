@@ -10,6 +10,8 @@ make run-ecoli
 ```
 Note: Not all test-data are available publicly.
 
+Note: By default, FALCON runs in SGE mode, one can switch to local mode by setting `job_type = local` in config file, which is suitable for single multi-core machine.
+
 ## Explanation
 We assume you have already set up a Python **[virtualenv][]**.
 
