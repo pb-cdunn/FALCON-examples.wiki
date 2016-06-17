@@ -2,21 +2,46 @@ Welcome to the FALCON-examples wiki!
 
 ## Usage
 ```sh
-# this assumes you have do the vanilla installation described in this wiki.
+# this assumes you have done the vanilla installation described in this wiki.
 cd FALCON-integrate
-# activate the Virtualenv which was created for you by `make virtualenv` in the `fc_env` subdirectory.
+
+# activate the Virtualenv which was created for you by `make virtualenv` in the
+# `fc_env` subdirectory.
 . fc_env/bin/activate
+
+# here are the examples. They are found in the `run` subdirectory.
 cd FALCON-examples
-# note how the examples are configured regarding running on a cluster (sge) or locally (local). If the
-# job_type is not set, then the default is `sge`
+
+# note how the examples are configured regarding running on a cluster (sge) or 
+# locally (local). If the job_type is not set, then the default is `sge`
 grep job_type run/*/*.cfg
+
 make run-synth0
+
+# or equivalently (you can run it twice, it won't hurt, as the Makefile will 
+# prevent the commands from rerunning.
+cd run/synth0
+make
+
+# output will be in the 0-*, 1-* and 2-* directories.
+
+# let's go back up and try some more
+cd ../..
+
+# here are some more challenging data sets. If the data is not present,
+# then manually create symlinks
 make run-ecoli
+make run-arab
+make run-ecoli2
+make run-lambda
+make run-lambda-hgap
+make run-lambda-smb14
 ```
+
 Note: Not all test-data are available publicly.
 
 ## Explanation
-We assume you have already set up a Python **[virtualenv][]**.
+We assume you have already set up a Python **[virtualenv][]**.  You should have run `make virtualenv` in the installation, or done you own virtualenv.
 
 **[FALCON-examples][]** contains a variety of test-cases, some of which are available publicly. It uses **[git-sym][]** to retrieve (and cache) test-data, in order to keep the repository size small. You can use **[FALCON-examples][]** as a template for your own testing.
 
