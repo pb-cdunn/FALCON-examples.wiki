@@ -2,15 +2,18 @@ Welcome to the FALCON-examples wiki!
 
 ## Usage
 ```sh
-# First, activate your virtualenv.
-. $YOUR_VENV/bin/activate
+# this assumes you have do the vanilla installation described in this wiki.
+cd FALCON-integrate
+# activate the Virtualenv which was created for you by `make virtualenv` in the `fc_env` subdirectory.
+. fc_env/bin/activate
 cd FALCON-examples
+# note how the examples are configured regarding running on a cluster (sge) or locally (local). If the
+# job_type is not set, then the default is `sge`
+grep job_type run/*/*.cfg
 make run-synth0
 make run-ecoli
 ```
 Note: Not all test-data are available publicly.
-
-Note: By default, FALCON runs in SGE mode, one can switch to local mode by setting `job_type = local` in config file, which is suitable for single multi-core machine.
 
 ## Explanation
 We assume you have already set up a Python **[virtualenv][]**.
@@ -20,6 +23,8 @@ We assume you have already set up a Python **[virtualenv][]**.
 The simple [makefile][] (using [gnu-make][]) matches patterns ([`run-%:`](http://www.gnu.org/software/make/manual/make.html#Pattern-Rules)) to setup and run the tests. Each test-case is under the `run` directory and follows a similar structure.
 
 **[FALCON-integrate][]** runs a test-case in **[FALCON-examples][]** as part of our *continuous integration* suite.
+
+Note: The `job_type` configuration value in the fc_run.cfg file determines if FALCON runs in `sge` (aka `qsub` cluster mode) or `local` (i.e. on the local machine). See the *.cfg file first to see how the example is configured.
 
 [makefile]:
   https://github.com/pb-cdunn/FALCON-examples/blob/master/makefile
