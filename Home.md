@@ -2,33 +2,37 @@ Welcome to the FALCON-examples wiki!
 
 ## Usage
 ```sh
-# this assumes you have done the vanilla installation described in this wiki.
+# This assumes you have done the vanilla installation described in this wiki.
 cd FALCON-integrate
 
+# If you ran `make config-edit-user`, you need to set `PYTHONUSERBASE`, `PATH`, and `(DY)LD_LIBRARY_PATH` in your environment.
+source env.sh
+
+# Alternatively, if you did a "system install" into your own virtualenv,
 # activate the Virtualenv which was created for you by `make virtualenv` in the
 # `fc_env` subdirectory.
 . fc_env/bin/activate
 
-# here are the examples. They are found in the `run` subdirectory.
+# Here are the examples. They are found in the `run` subdirectory.
 cd FALCON-examples
 
-# note how the examples are configured regarding running on a cluster (sge) or 
+# Note how the examples are configured regarding running on a cluster (sge) or 
 # locally (local). If the job_type is not set, then the default is `sge`
 grep job_type run/*/*.cfg
 
 make run-synth0
 
-# or equivalently (you can run it twice, it won't hurt, as the Makefile will 
+# Or equivalently (you can run it twice, it won't hurt, as the Makefile will 
 # prevent the commands from rerunning.
 cd run/synth0
 make
 
-# output will be in the 0-*, 1-* and 2-* directories.
+# Output will be in the 0-*, 1-* and 2-* directories.
 
-# let's go back up and try some more
+# Let's go back up and try some more
 cd ../..
 
-# here are some more challenging data sets. If the data is not present,
+# Here are some more challenging data sets. If the data is not present,
 # then manually create symlinks
 make run-ecoli
 make run-arab
